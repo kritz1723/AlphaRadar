@@ -2,6 +2,18 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.21.0 — 2026-12-27
+
+**Fixed**
+- **The same file adds its rows once** — when a save of Upload Excel… fails or its answer is lost, Save to Git again adds no row twice. You can correct the wrong rows in the file and upload it again: the rows added before are only counted. To add an equal row on purpose, rename the file (OND-212).
+- **Row ID finds the rows on every page** — also when the page has a column named ID. Before, every row of the file was added again (OND-209).
+- **Two columns of the same name** — a file that cannot say which one it means is refused. Before, the wrong column could be cleared (OND-210).
+- **The row limit at the save** — checked again on the page as it is in Git (OND-211).
+
+Review findings M04-001…M04-004; DF-1806, DF-1807; SM-906; TC-OND-212…TC-OND-215.
+
+PR #396 by ponkritz.
+
 ## v23.20.0 — 2026-12-27
 
 **Changed**
