@@ -2,6 +2,21 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.20.0 — 2026-12-27
+
+**Changed**
+- **A deleted page is not brought back by a save** — when someone deleted an On-Demand page while you worked on it, your save is refused and your change is kept (GIT-71).
+- **Nothing is cut to fit a limit** — a page with more than 5,000 rows, 60 columns or 200 options is shown in full, and a save over a limit is refused with the count. Before, the rest was dropped without a message (GIT-72).
+- **What two people add at the same time stays for both** — new built-in lists and new PI Review fields. Two changes that do not fit together are refused; before, one was lost (GIT-73).
+
+**Fixed**
+- **Each field needs its own label** — Setup per Epic names a blank or repeated label and does not save. Before, the field was dropped (EPS-13).
+- **User Stories per Release Classification** — a value keeps up to 1,000 User Stories. Before, every User Story after the 20th was lost on save (EPS-14).
+
+Review findings M03-001, M03-002, M04-007, M06-012, M06-013, M07-006; DF-1802…DF-1805; SM-905; TC-GIT-66…TC-GIT-68, TC-EPS-13, TC-EPS-14.
+
+PR #395 by ponkritz.
+
 ## v23.19.0 — 2026-12-27
 
 **Changed**
