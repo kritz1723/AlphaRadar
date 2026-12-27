@@ -2,6 +2,24 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.18.0 — 2026-12-27
+
+**Changed**
+- **No overwrite of a newer change** — a State, Sprint or hours change is refused when someone changed the item in Azure DevOps meanwhile. The result names the item: refresh, then try again. The hours of a closed Task cannot be changed from any page (ATM-36, ACT-18).
+- **No Feature made twice** — Create Features looks for the title under the Epic in Azure DevOps first, and runs one job per Epic at a time (DPF-19).
+- **No Feature under a Removed or Cut Epic** — the pop-up names the Epic and creates nothing (DPF-20).
+
+**Fixed**
+- **PI / Sprint** — Create Features no longer chooses the first of several open Sprints: choose it yourself (DPF-04, CNB-02).
+- **Close Feature** — the pop-up shows which items cannot be closed from the app, and why; nothing above them can be ticked (BKL-39).
+- **Bulk creation Epic** — an added stream like Interoperability or Content has its own, no longer the built-in stream's. Set it once in Admin → Streams → Bulk creation; until then its Create Features is disabled (STR-04).
+
+A Cut User Story is no longer offered when a Feature moves to another PI.
+
+Review findings M01-001, M01-003, M01-004, M04-006, M05-005, M05-006, M06-001, M06-002, M06-003, M06-005, M06-008; DF-1796, DF-1797; SM-902; TC-ATM-29, TC-DPF-20.
+
+PR #393 by ponkritz.
+
 ## v23.17.2 — 2026-12-27
 
 - **Formula columns on a view's table** — a column with no values yet now takes the type of its Azure DevOps field, Number or Date. Its formula is no longer refused (QFC-07, OI-29). Fetch the view once with ↻ to read the types.
