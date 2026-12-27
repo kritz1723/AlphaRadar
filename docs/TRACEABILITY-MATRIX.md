@@ -1005,7 +1005,7 @@ Ver. = verification method (T test, D demonstration, I inspection, A analysis); 
 | CI-03 | SR-21 | UR-14 | I, D | M | TC-CI-01, TC-CI-10, TC-INS-04 | — | `release-notes.test.mjs` | — |
 | CI-04 | SR-21 | UR-14 | I, D | M | TC-CI-01, TC-CI-18, TC-INS-04 | — | `e2e-select.test.mjs` | KB-404 |
 | CI-05 | SR-21 | UR-14 | T | M | TC-UPD-01 | — | `app-update.test.mjs` | — |
-| CI-06 | SR-21 | UR-14 | T | M | TC-CI-02, TC-CI-18 | — | `e2e-select.test.mjs` | KB-393 |
+| CI-06 | SR-21 | UR-14 | T | M | TC-CI-02, TC-CI-18 | — | `e2e-select.test.mjs` | KB-393, KB-412 |
 | CI-07 | SR-21 | UR-14 | I | M | TC-CI-03 | — | — | KB-02, KB-08 |
 | CI-08 | SR-21 | UR-14 | T | M | TC-CI-04 | — | `swbom.test.mjs` | — |
 | CI-09 | SR-21 | UR-14 | T | M | TC-CI-05 | — | `release-notes.test.mjs` | KB-209 |
