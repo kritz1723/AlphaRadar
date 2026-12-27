@@ -2,6 +2,17 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.17.0 — 2026-12-27
+
+- **Save to Git saves the parts you may change** — a part you do not have the right to change is left out and named (GIT-69).
+- **Stories without a Sprint** — Sprint check lists your stories that have only a PI. Tick the ones to move (ATM-35).
+- **Values that are not valid are named** — the app says which stored capacity value it replaced, and with what (SET-81).
+- **Each stream's breakdown by its own category** — Tool Validations shows one count in the PI Review; the split by kind is gone (PIR-248).
+
+Also: Month locks show who changed a month last, and when. An impossible stored date no longer stops the capacity settings from loading.
+
+PR #390 by ponkritz.
+
 ## v23.16.0 — 2026-12-27
 
 - **Mind map of the app** — the chart now shows the flow from view to view: which page feeds which, with 34 numbered arrows and what goes over each. Follow the arrows to the left to find where a number comes from (DOC-33).
