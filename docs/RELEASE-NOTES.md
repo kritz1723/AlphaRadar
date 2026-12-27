@@ -2,6 +2,21 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.19.0 — 2026-12-27
+
+**Changed**
+- **No shared settings change in View as** — month locks, capacity settings, naming patterns, design defaults and Lock figures cannot be changed while you view as someone else. Before, such a change was kept and saved to Git later under your name (CON-265).
+- **Only the Tool Owner removes all connections** — Back up and remove all connections… needs “Change the stream mapping” (CON-266).
+- **A Windchill export is replaced only with the right** — ↻, Upload latest export… and the setup of an export need “Import Windchill exports”. Without it they are greyed out, with the reason (CON-267).
+- **The desktop app asks before a new Windchill host** — the first fetch asks once per host. Choose Allow only for your company's Windchill (CON-268).
+
+**Fixed**
+- **An unreadable file in Git is never written over** — a save over a broken or newer file is refused and kept with Retry. Before, it replaced the whole file (GIT-70).
+
+Review findings M02-002, M02-004, M02-005, M04-010, M05-110, M06-009, M08-009, M09-001; DF-1798…DF-1801; SM-903, SM-904; TC-CON-171…TC-CON-174, TC-GIT-65.
+
+PR #394 by ponkritz.
+
 ## v23.18.0 — 2026-12-27
 
 **Changed**
