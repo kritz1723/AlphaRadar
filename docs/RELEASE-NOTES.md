@@ -2,6 +2,16 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.13.0 — 2026-12-27
+
+- **One row for the period** — Pulse Check and the Release pages have Period, the month and their filters in one row. The month is no longer in the top bar there (QV-134).
+- **Names of the pages** — the monthly snapshot names each page as group → page → tab, for example Data Insights → Team Capacity → Team members. A month already saved shows the full names too (PSN-10).
+- **Filter by Product Owner** — removed from the Release pages; it stays on PI Review and Team Capacity (PIR-69).
+
+QV-134 (replaces QV-71), PSN-10; changed: QV-50, QV-70, QV-72, QV-73, QV-84, PIR-69; DF-1791; TC-QV-120, TC-PSN-07.
+
+PR #385 by ponkritz.
+
 ## v23.12.0 — 2026-12-26
 
 - **One snapshot per month** — Pulse Check → Monthly snapshots: from the 15th of every month the app saves the previous month of Pulse Check and Team members once, by name and by stream; nobody can change it in the app (PSN-01).
