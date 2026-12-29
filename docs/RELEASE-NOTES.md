@@ -2,6 +2,23 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.3 — 2026-12-29
+
+**Fixed**
+- **Leave without typed hours:** ticking PTO or another leave row no longer plans the default hours of the setup (ACT-03).
+- **Unknown month locks:** Time Writing saves nothing until the shared settings are read, and says why (ACT-54).
+- **Your own leave words:** Time Writing and My Tasks use the words of Admin → Bucket rules (CAP-46). KB-42 is closed.
+- **Sprint check for another person:** nothing is ticked for you, and the question names the person (ATM-35).
+- **Bulk Create Features:** a Feature with a failed child counts as created and is listed apart, so it is not made twice (DPF-21).
+- **Half-made month Tasks:** the message names what was made, and Complete children fills the missing hours (BKL-28).
+- **Later months when closing:** if a Task got 0 h but was not Removed, the message says so with the hours before (BKL-43).
+- **Hours per User Story:** the pop-up waits until it knows which Features use it (BKL-56).
+- **Two teams:** each team gets its own current Sprint (BKL-60).
+
+DF-54, DF-64, DF-137, DF-777, DF-1139, DF-1797; TC-BKL-57, TC-DPF-21, TC-ACT-48.
+
+PR #401 by ponkritz.
+
 ## v23.23.2 — 2026-12-29
 
 **Fixed**
