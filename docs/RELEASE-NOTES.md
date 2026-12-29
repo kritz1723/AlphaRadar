@@ -2,6 +2,17 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.11 — 2026-12-29
+
+**Requirements of eight areas in short sentences**
+
+- Each requirement of these areas is now one short sentence: On-Demand pages (OND), Release pages and Pulse Check (QV), charts (CHT), capacity (CAP), user interface (UI), navigation (NAV), Tool Validations (TVL) and the page builder (PGB). The labels, limits, file formats and layouts are in the Technical design under the same ID. What the app does is unchanged.
+- NAV-01, NAV-02, NAV-03, NAV-06, NAV-07 and NAV-18 are retired: they described a menu that NAV-05 and NAV-17 replaced, and PI Review as planned.
+- NAV-08, NAV-09, QV-06, QV-07 and QV-10 now describe the header, the month field, the filters and the number of rows as they are. The test cases TC-NAV-01, TC-NAV-02 and TC-NAV-03 follow.
+- The Technical design no longer names who asked for a rule and when.
+
+PR #409 by ponkritz.
+
 ## v23.23.10 — 2026-12-29
 
 **Requirements of PI Review and connections in short sentences**
