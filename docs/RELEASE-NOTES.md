@@ -2,6 +2,19 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.5 — 2026-12-29
+
+**Fixed**
+- **PI Review:** a review that could not be posted opens again with your text (PIR-13). A second bulk post keeps its pop-up, text and ticks while the first runs (PIR-37).
+- **PI Review form:** no review is written before the team's form is read from Git (PIR-19). The text of a removed or renamed field no longer moves to another field (PIR-20).
+- **PI names:** PI 26.4, PI26.4 and PI 2026.4 are one PI for the dates, hours and earlier PI (PIR-55).
+- **PI Review Meeting:** it says what it could not read, instead of showing a part as the whole: a release stream (PIR-163), Historical hours (PIR-150) and Features not checked for a move (PIR-93). Releases count the same for every person who builds it (PIR-54). A person with two spellings is one Team member (PIR-102).
+- **Slides:** **Full screen** shows the slides on the whole screen, for a projector (PIR-186), and long PowerPoint tables no longer run off the slide (PIR-113).
+
+DF-313, DF-401, DF-596, DF-652, DF-680, DF-690, DF-1485; SM-181; TC-PIR-415…TC-PIR-421.
+
+PR #403 by ponkritz.
+
 ## v23.23.4 — 2026-12-29
 
 **Fixed**
