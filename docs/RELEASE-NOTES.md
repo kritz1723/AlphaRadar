@@ -2,6 +2,15 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.12 — 2026-12-29
+
+- **Short requirements** — the requirements of the last areas are now one short sentence each, from saving to Git and Admin to Ask the app; the details are in the Technical design under the same ID.
+- **Use cases, user and system requirements** — each is one short sentence too, and each group of requirements says in a line or two why it exists. Sections 5.62, 5.64 and 5.65 are back in their order.
+- **Corrected on the way** — SET-11 names the 5 latest changes that Admin → Overview shows; SET-50 names Team Capacity; MYD-10 says what the Team Capacity figures leave out; SR-24 no longer names Microsoft Graph; UC-39 and UR-36 no longer name a tool list kept by hand.
+- **Ask the app** — an answer from the User guide comes before a requirement more often: requirements weigh less in the ranking (HLP-04). Three User guide sections say in their first line what they are for.
+
+PR #410 by ponkritz.
+
 ## v23.23.11 — 2026-12-29
 
 **Requirements of eight areas in short sentences**
