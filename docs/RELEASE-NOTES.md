@@ -2,6 +2,19 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.6 — 2026-12-29
+
+**Fixed**
+- **Roles:** only a person who may manage access can change the roles (CON-131). The roles of one repository no longer apply in another one while its own are read (CON-101). The shared Feature setup, Epic setup and starter views are checked again where they are written (CON-269).
+- **Recorded changes** name the signed-in person instead of a fixed name, also on Admin → Overview (CON-270).
+- **Month locks:** nothing is saved while you type. Each change of a month is made in a pop-up and needs your own reason (MON-23); the default days have **Edit default days…** (MON-21).
+- **People:** a profile kept under another spelling of the name is shown and changed, not written a second time (CAP-58).
+- **On-Demand pages:** a row someone else changed meanwhile is not deleted (OND-33). Editing a row needs your work email, which the row lock names (OND-35).
+
+DF-139, DF-179, DF-180, DF-422, DF-516; SM-909; TC-CON-175…TC-CON-178, TC-MON-14, TC-CAP-88, TC-OND-220, TC-OND-221.
+
+PR #404 by ponkritz.
+
 ## v23.23.5 — 2026-12-29
 
 **Fixed**
