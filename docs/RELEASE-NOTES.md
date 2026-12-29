@@ -2,6 +2,21 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.7 — 2026-12-29
+
+**Fixed**
+- **Git storage:** a connection that does not work keeps the form with your token and shows why (GIT-75). After a failed Save to Git you can choose Save to Git again (GIT-76). Remember token off also removes the token kept before (GIT-02).
+- **Who saved and when:** a text typed into a description can no longer pose as another person or a later save (GIT-74).
+- **View as:** the views of the person you looked at are never written into your own (GIT-77).
+- **Connections:** after you change the project or query of a connection, its old rows are no longer shown (CON-271). The app starts on the Time Writing connection (FET-30).
+- **Remove for everyone** names a step that was not finished (CON-109).
+- **When something breaks:** one page that fails leaves the rest of the app working (NFR-14), and damaged saved data can be downloaded (STO-11). A restore names the shared data it changes (STO-12).
+- **Person lists:** Enter no longer sends the form when nobody matches (UI-99).
+
+DF-18, DF-48, DF-51, DF-69, DF-304; SM-910; LIM-812…LIM-816; TC-GIT-69…TC-GIT-73, TC-CON-179, TC-CON-180, TC-FET-17, TC-STO-06…TC-STO-08, TC-NFR-01, TC-UI-82.
+
+PR #405 by ponkritz.
+
 ## v23.23.6 — 2026-12-29
 
 **Fixed**
