@@ -2,6 +2,21 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.4 — 2026-12-29
+
+**Fixed**
+- **Pulse Check:** Work closed and opened and Ongoing activities no longer count Time Writing User Stories, so the numbers go down (NAV-20).
+- **Closing month:** Pulse Check, the Monthly pack and the capacity figures put an item without a Closed Date in the same month (FET-24).
+- **Charts:** a small count no longer shows the same axis label twice (CHT-01), a sixth value gets its own shade (CHT-09), and one mistyped year no longer hides the latest periods (CHT-03).
+- **On-Demand Dashboards:** a KPI tile names the rows of its number (DSH-05), and a period with the running month says that the month is not finished (DSH-02).
+- **My dashboard:** a reason instead of zeros when no item is assigned to you (MYD-02), and a question before a default for everyone (MYD-06).
+- **Monthly pack:** an Epic that was not read shows "—" instead of 0 (PCK-04), and no old text stays in the team template (PCK-08).
+- **Query views:** any column name is safe (QV-03).
+
+DF-32, DF-38, DF-47, DF-138, DF-161, DF-164; TC-NAV-78, TC-PCK-11, TC-CHT-90, TC-DSH-24, TC-QV-121, TC-MYD-41.
+
+PR #402 by ponkritz.
+
 ## v23.23.3 — 2026-12-29
 
 **Fixed**
