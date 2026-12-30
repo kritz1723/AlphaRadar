@@ -2,6 +2,20 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.22 — 2026-12-30
+
+Fixes in the desktop app, publishing, printing and the look of the app, found by the independent review:
+
+- A desktop update that stalls ends with a message, and an installer that cannot start is named (DSK-07, DSK-08). A second start shows the open window (DSK-03).
+- A scheduled publish waits until the data from Git is there, takes the page as saved, and never runs for another data repository (OND-79, PUB-19).
+- A publish that cannot be written keeps the last file (OND-76). An ID or a year stays as shown, and a cut list gives its full count (PUB-05).
+- A PDF keeps its colours, and its footer does not cover the last line (OND-70, OND-71). Printing a page with the browser shows its title, the chosen filters and every row that is listed (UI-98).
+- **Auto** and **Dark** look the same (UI-01). Focus rings, field borders and the grey of charts are easier to see (UI-18, UI-32, UI-98).
+- A cell that is cut shows its whole text when you point at it (UI-98).
+- A Windchill server that does not answer ends the request after a minute (CON-28).
+
+PR #420 by ponkritz.
+
 ## v23.23.21 — 2026-12-30
 
 Fixes in PI Review, the meeting deck and the Monthly pack, found by the independent review:
