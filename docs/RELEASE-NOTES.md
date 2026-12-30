@@ -2,6 +2,24 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.18 — 2026-12-30
+
+Fixes in the dashboards, Pulse Check, Backlog Health, the Close pop-up and the tables, found by the independent review:
+
+- A dashboard says that it is still reading, instead of “no blocks yet” or “no longer there” (DSH-03).
+- The Year list of a dashboard offers the years of every source (DSH-07). A Status filter also narrows a block that hides the status (TVL-26).
+- Hours that were never recorded are empty, not 0 (DSH-16).
+- A dashboard is read only while you view as someone else (CON-92).
+- A row that someone else deleted in Git is not made again by your save; the app says so (OND-28).
+- Before the first working day of a month, nobody is shown as behind the plan (CAP-125).
+- Pulse Check offers the running quarter, half-year and year from their first month, and says when the period is still running (QV-50).
+- The Close pop-up names the items of other people that a tick on the parent includes, and a cleared hours field counts as 0 (BKL-58, BKL-59).
+- Backlog Health no longer lists removed Features, and says why the Sprint dates are missing (CON-40).
+- An upload skips hidden sheets (OND-105). A name that two people have asks for the email (DPF-06).
+- The tabs of Pulse Check, Backlog Health and the dashboards work with the arrow keys (UI-44).
+
+PR #416 by ponkritz.
+
 ## v23.23.17 — 2026-12-30
 
 Fixes in the On-Demand pages, tables, charts and Excel upload, found by the independent review:
