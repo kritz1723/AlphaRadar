@@ -2,6 +2,20 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.15 — 2026-12-30
+
+**Eight bugs of the independent review are fixed.**
+
+- **Row locks** — a lock file that cannot be read now holds the row for one timeout, and someone else's lock is taken over only when it is old enough on GitHub's clock, not on your computer's (OND-35).
+- **Digital Platform dates** — a milestone date picked in India or Europe no longer lands one day early in Create Features, story Sprints and milestone Sprints (DPF-14, DMS-02).
+- **Upload Excel** — long whole numbers keep every digit, and large or very small numbers no longer appear as 1E+21 (OND-105).
+- **Projects without a PI level** — with Sprints right under the project, New User Story and ＋ Task find today's Sprint (NAV-59).
+- **Assign an unassigned Other view** — two admins can no longer give the same view to two people (CON-122).
+- **PI Review** — a review counts also when the PI is named "Program Increment 26.4" (PIR-49).
+- **Monthly pack** — pictures and objects linked from outside the PowerPoint template are removed from the pack and named at upload; hyperlinks stay (PCK-08).
+
+PR #413 by ponkritz.
+
 ## v23.23.14 — 2026-12-30
 
 **Dependencies**
