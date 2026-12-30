@@ -2,6 +2,22 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.20 — 2026-12-30
+
+Fixes in added streams, Windchill exports, DP milestones and the PI meeting, found by the independent review:
+
+- Naming patterns, the Monthly pack setup and the PI meeting settings follow a renamed stream (STR-06).
+- A Windchill export in another text format is read right, and any other file is refused (CON-30). A missing Name column is named (CON-71).
+- The app asks before it replaces the data of an export (CON-108) and before it changes its Logic (CON-83).
+- A deleted export can be read again after an error (CON-118).
+- A DP milestone whose rows disagree on Done changes nothing (DMS-02). A run that could not read its data is tried again on the same day (DMS-21).
+- Setup per Epic names what was saved when a part fails, and asks for a Feature DoD only on what you change (EPS-01).
+- The save bar of Setup per Epic stays in view (EPS-01).
+- The arrow keys work at once in the PI meeting (PIR-186).
+- An emptied Long-running default is reported, not replaced (PIR-85).
+
+PR #418 by ponkritz.
+
 ## v23.23.19 — 2026-12-30
 
 Fixes in Time Writing, My Tasks, Team Capacity, Historical hours and Tool Validations, found by the independent review:
