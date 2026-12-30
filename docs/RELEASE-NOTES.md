@@ -2,6 +2,23 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.23.21 — 2026-12-30
+
+Fixes in PI Review, the meeting deck and the Monthly pack, found by the independent review:
+
+- A review that somebody changed in Azure DevOps after you opened it is not overwritten (PIR-34, PIR-37).
+- A review is not posted twice: the app looks in the Discussion first, and again when Azure DevOps gave no clear answer (PIR-13).
+- A review that could not be saved keeps its text, also when you go to another page (PIR-13).
+- My PI Review finds your reviews by your e-mail address, not only by your name (PIR-17).
+- The list of PIs says that it is loading (PIR-02). The review form fits on a phone (PIR-13).
+- The PowerPoint deck shows the figures of line charts, and names the slides where a text is too long (PIR-116).
+- E-mail addresses are taken out of the title page of the PowerPoint deck (PIR-118).
+- A damaged PowerPoint template is refused with the reason (PIR-110, PCK-08).
+- The Monthly pack download waits for the data from Git and takes the text as typed (PCK-08). Its yearly change says when last year is not complete (PCK-05).
+- A template is replaced only after a question (PIR-110, PCK-08).
+
+PR #419 by ponkritz.
+
 ## v23.23.20 — 2026-12-30
 
 Fixes in added streams, Windchill exports, DP milestones and the PI meeting, found by the independent review:
