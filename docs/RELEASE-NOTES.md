@@ -2,6 +2,16 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.28.0 — 2027-01-01
+
+- **Last month’s actuals** — a page with Time Writing of last month, in the menu until its actuals are locked (ACT-55).
+- **Actuals message** — one line at the top of every page names the last day to change last month's actuals (ACT-57).
+- **Mark as done** — hides the page Actuals and its message for you until next month (ACT-58).
+- **Active people only** — every list a person is picked from leaves out people who left or are not part of the team (NAV-116).
+- **Chart of an insight** — a chart no longer stops the page when it is redrawn under the mouse with fewer bars (OND-11).
+
+PR #430 by Krithikha.
+
 ## v23.27.0 — 2027-01-01
 
 - **Monthly Windchill reminder** — a pop-up at the start and a notice on every page until this month's file of each Windchill stream is uploaded; overdue after the 7th (CON-274). The app checks the upload itself, also those of other people (CON-273).
