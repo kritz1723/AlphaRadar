@@ -2,6 +2,20 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.33.0 — 2027-01-01
+
+**Changed**
+- **Calendars on Time Writing** — the buttons Leave Calendar and Holiday Calendar on Time Writing open each calendar in a pop-up. What you typed on the page stays (CAP-153).
+- **Calendars in Admin** — the new Admin page Holiday and Leave Calendar holds both calendars, open to every role by default. It replaces the two pages in My Work (CAP-154).
+- **Actual hours of leave** — Save leave asks in a pop-up whether to add the hours to Actual. The tick box is gone (CAP-148).
+
+**Fixed**
+- **Missing leave types** — Time Writing no longer offers a leave type again when you already have its Task for the month (ATM-27, KB-417).
+
+DFMEA DF-1825; SM-915, SM-916; TC-CAP-94, TC-CAP-97, TC-CAP-99, TC-CAP-104, TC-CAP-105, TC-ATM-30.
+
+PR #435 by Krithikha.
+
 ## v23.32.0 — 2027-01-01
 
 - **Leave Calendar** — a new page in My Work: pick your own leave days, and only yours (CAP-144).
