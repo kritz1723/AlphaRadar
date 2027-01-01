@@ -276,7 +276,7 @@ Ver. = verification method (T test, D demonstration, I inspection, A analysis); 
 | NAV-100 | SR-01 | UR-01, UR-20 | T | M | TC-NAV-66 | — | `retired-data.test.mjs` | — |
 | NAV-101 | SR-01 | UR-01, UR-20 | T | M | TC-NAV-67 | — | `desktop-security.test.mjs` | — |
 | NAV-102 | SR-01 | UR-01, UR-20 | T | S | TC-NAV-68 | — | — | — |
-| NAV-103 | SR-01 | UR-01, UR-20 | T | M | TC-NAV-69 | 10 | `setup-guide.test.mjs` | — |
+| NAV-103 | SR-01 | UR-01, UR-20 | T | M | TC-NAV-69 | 10 | `setup-guide.test.mjs` | KB-419 |
 | NAV-105 | SR-01 | UR-01, UR-20 | T | S | TC-NAV-71 | — | `page-tab-list.test.mjs` | — |
 | NAV-106 | SR-01 | UR-01, UR-20 | T | M | TC-NAV-72 | 1 | `home-cards.test.mjs` | — |
 | NAV-107 | SR-01 | UR-01, UR-20 | T | S | TC-NAV-72 | 1 | `home-cards.test.mjs` | — |
@@ -435,7 +435,7 @@ Ver. = verification method (T test, D demonstration, I inspection, A analysis); 
 | CON-162 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-162 | — | `connections.test.mjs` | — |
 | CON-163 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | S | TC-CON-163 | — | `small-fixes-batch.test.mjs` | — |
 | CON-257 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | S | TC-CON-165, TC-CON-168 | 10 | `servers-and-git-history.test.mjs`, `setup-connections.test.mjs` | — |
-| CON-258 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-166 | 10 | `setup-connections.test.mjs` | — |
+| CON-258 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-166 | 10 | `setup-connections.test.mjs` | KB-419 |
 | CON-259 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-167 | 10 | `setup-guide.test.mjs` | — |
 | CON-260 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-168 | 10 | `setup-connections.test.mjs` | — |
 | CON-261 | SR-02 | UR-02, UR-06, UR-16, UR-17, UR-19 | T | M | TC-CON-168 | 10 | `setup-connections.test.mjs` | — |
