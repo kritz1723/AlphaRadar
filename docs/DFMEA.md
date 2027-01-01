@@ -1209,10 +1209,10 @@ The release commit works out these counts from the rows (CI-11).
 
 | | Count |
 |---|---|
-| Failure modes analysed | 1130 |
+| Failure modes analysed | 1132 |
 | With S = 5 | 72 |
 | Initial RPN ≥ 40 | 66 |
-| Residual RPN ≥ 15 | 59 |
+| Residual RPN ≥ 15 | 60 |
 
 A residual RPN of 15 or more needs a decision of the product owner. The **Action** column of the row holds the decision, or says that it is still open.
 
