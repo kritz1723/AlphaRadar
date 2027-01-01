@@ -2,6 +2,17 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.24.0 — 2027-01-01
+
+Holidays now count by date, so a person who joins or leaves during a month loses only the holidays in their own time.
+
+- **Holiday calendar** — Admin keeps the public holidays and wellness days of each region by date, and each person's capacity loses only the days between their first and last day (CAP-132).
+- **Upload a holiday calendar** — read the days from Excel or CSV, with the counts shown before you save (CAP-133).
+- **Holiday hours to the Tasks** — write the month totals to the holiday Tasks that you tick (CAP-134).
+- **Your holidays from the calendar** — Time Writing names the days that come off your capacity, and those that do not (CAP-135).
+
+PR #425 by ponkritz.
+
 ## v23.23.26 — 2027-01-01
 
 **Dependencies**
