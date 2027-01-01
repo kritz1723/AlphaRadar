@@ -2,6 +2,15 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.31.0 — 2027-01-01
+
+- **Holiday Calendar** — the holiday calendar is now a page in My Work, open to every role; it is no longer a tab of Capacity & time (CAP-140).
+- **Who may change the holidays** — a right of its own, given to every role by default; change it per role in Role rights (CAP-141).
+- **Holidays saved at once** — each change goes to Git at once and keeps what others saved meanwhile (CAP-142).
+- **List of holidays in the Task** — Update Tasks also writes the month's holidays into the description of the holiday Task (CAP-143).
+
+PR #433 by Krithikha.
+
 ## v23.30.0 — 2027-01-01
 
 - **Add a file to an export** — upload a Windchill file of one month or year and choose Add to the results: documents with the same Number and revision are updated, all others stay (CON-279).

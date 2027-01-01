@@ -1207,7 +1207,7 @@ The release commit works out these counts from the rows (CI-11).
 
 | | Count |
 |---|---|
-| Failure modes analysed | 1128 |
+| Failure modes analysed | 1130 |
 | With S = 5 | 72 |
 | Initial RPN ≥ 40 | 66 |
 | Residual RPN ≥ 15 | 59 |
