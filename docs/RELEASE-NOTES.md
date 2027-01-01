@@ -2,6 +2,18 @@
 
 Version history of the I&D Quality Demand Planning app, newest first. Every merged change gets a version and its entry here (CI-09; [CONFIGURATION-MANAGEMENT.md](CONFIGURATION-MANAGEMENT.md) §4). Since v7.43.0 the pull request adds a change note in [`docs/changes/`](changes/README.md) instead, and after the merge CI writes the version into `package.json` and the entry (with the PR number) at the top of this file in a release commit (CI-11): **major** for a change that breaks existing data, shared setup files or the way users work; **minor** for a new or changed feature; **patch** for a fix, a dependency update or documentation only. `pnpm test` fails when the newest version here is not the version in `package.json`. CI tags each version `vX.Y.Z` on its merge commit and publishes its GitHub release with the installers and this entry (CI-10); the build number of a version is the CI build of that merge (shown in the app under Force Update, and in `latest.json`). Open bugs and accepted limitations of every version are in [KNOWN-ISSUES.md](KNOWN-ISSUES.md); the third-party components of every version are in [SWBOM.md](SWBOM.md).
 
+## v23.25.0 — 2027-01-01
+
+Broadcasts can now come back by themselves, for example a monthly reminder to enter planned hours.
+
+- **Repeating broadcasts** — a broadcast can repeat weekly, monthly, quarterly, half-yearly or yearly, until a day you choose or until you end it (BRD-38, BRD-39).
+- **Dismiss one repeat** — a dismissed broadcast comes back at its next repeat (BRD-40).
+- **Repeating tasks** — a task assigned to people is open again at each repeat, and the earlier Done marks are kept (BRD-41).
+- **Repeats column** — the list shows how often a broadcast repeats and when it starts next (BRD-42).
+- **Author in the release notes** — the release notes name the author, not the GitHub account (DOC-15).
+
+PR #426 by Krithikha.
+
 ## v23.24.0 — 2027-01-01
 
 Holidays now count by date, so a person who joins or leaves during a month loses only the holidays in their own time.
